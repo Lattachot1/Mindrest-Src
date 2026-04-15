@@ -1,21 +1,58 @@
-import { resultContent } from "../data/resultContent";
-import { analyzeAnswers } from "../utils/analyzeAnswers";
+export const analyzeAnswersAPI = async ({ userId, answers }) => {
+  // 🔥 1. submit job
+  const submitRes = await fetch(
+    "https://miderest-api-562720230370.asia-southeast1.run.app/api/generate-card",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        userId,
+        answers
+      })
+    }
+  );
 
-export async function analyzeAnswersAPI(answers) {
-  // 🔥 simulate network latency
-  await new Promise((r) => setTimeout(r, 800));
+  if (!submitRes.ok) {
+    throw new Error(`SUBMIT ERROR: ${submitRes.status}`);
+  }
 
-  // 🔥 ใช้ logic จริงของคุณ
-  let state = analyzeAnswers(answers);
-  state = (state || "calm").toLowerCase().trim();
+  const submitData = await submitRes.json();
+  console.log("SUBMIT:", submitData);
 
-  const base = resultContent[state] || resultContent["calm"];
+  const jobId = submitData.jobId;
+  if (!jobId) {
+    throw new Error("No jobId returned from API");
+  }
 
-  return {
-    state,
-    message: base.message,
-    suggestions: base.suggestions,
-    image: base.image,
-    sound: "/sounds/sample.mp3"
-  };
-}
+  // 🔥 2. polling result
+  let attempts = 0;
+  const maxAttempts = 15;
+
+  while (attempts < maxAttempts) {
+    await new Promise((r) => setTimeout(r, 2000));
+
+    const checkRes = await fetch(
+      `https://miderest-api-562720230370.asia-southeast1.run.app/api/check-result?jobId=${jobId}&userId=${userId}`
+    );
+
+    if (!checkRes.ok) {
+      throw new Error(`CHECK ERROR: ${checkRes.status}`);
+    }
+
+    const checkData = await checkRes.json();
+    console.log("POLL:", checkData);
+
+    // 🔥 normalize response (รองรับหลาย format)
+    const result = checkData.data || checkData;
+
+    if (result.status === "done") {
+      return result;
+    }
+
+    attempts++;
+  }
+
+  throw new Error("Timeout: result not ready");
+};
