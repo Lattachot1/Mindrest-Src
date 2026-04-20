@@ -2,8 +2,27 @@ import { useState } from "react";
 import SparkleBackground from "../components/SparkleBackground";
 import Card from "../components/Card";
 
+const getOrCreateUserId = () => {
+  let id = localStorage.getItem("mindrest_user_id");
+  if (!id) {
+    id = "mr_" + Math.random().toString(36).substring(2, 11);
+    localStorage.setItem("mindrest_user_id", id);
+  }
+  console.log("User ID:", id); // 🔥 log userId
+  return id;
+};
+
 export default function NameInput({ onSubmit }) {
   const [name, setName] = useState("");
+
+  const handleSubmit = () => {
+    const userId = getOrCreateUserId();
+
+    onSubmit({
+      name,
+      userId,
+    });
+  };
 
   return (
     <div className="bg-animated" style={styles.container}>
@@ -21,7 +40,7 @@ export default function NameInput({ onSubmit }) {
           onBlur={(e) => (e.target.style.border = "1px solid #ddd")}
         />
 
-        <button className="btn" onClick={() => onSubmit(name)} disabled={!name}>
+        <button className="btn" onClick={handleSubmit} disabled={!name}>
           Continue
         </button>
       </Card>

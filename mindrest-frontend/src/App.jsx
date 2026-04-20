@@ -10,6 +10,7 @@ import { analyzeAnswersAPI } from "./services/api";
 export default function App() {
   const [page, setPage] = useState("home");
   const [name, setName] = useState("");
+  const [userId, setUserId] = useState("");
   const [lockedResult, setLockedResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -26,8 +27,9 @@ export default function App() {
   if (page === "name") {
     content = (
       <NameInput
-        onSubmit={(n) => {
-          setName(n);
+        onSubmit={({ name, userId }) => {
+          setName(name);
+          setUserId(userId);
           setPage("quiz");
         }}
       />
@@ -38,19 +40,24 @@ export default function App() {
   if (page === "quiz") {
     content = (
       <Quiz
-        onFinish={async (ans) => {
+        onFinish={async ({ userId: uidFromQuiz, answers }) => {
           if (hasFetched.current) return;
           hasFetched.current = true;
 
           setLoading(true);
 
           try {
-            const result = await analyzeAnswersAPI(ans);
+            const result = await analyzeAnswersAPI({
+              userId: uidFromQuiz || userId, // 🔥 กัน undefined
+              answers
+            });
 
-            // 🔥 lock image + sound ให้ deterministic
-            const fixedImage = result.image.includes("?")
-              ? result.image + "&fixed=true"
-              : result.image + "?fixed=true";
+            // 🔥 ป้องกัน image undefined
+            const fixedImage = result.image
+              ? result.image.includes("?")
+                ? result.image + "&fixed=true"
+                : result.image + "?fixed=true"
+              : "";
 
             setLockedResult({
               ...result,

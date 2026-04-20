@@ -8,6 +8,9 @@ export default function Quiz({ onFinish }) {
   const [answers, setAnswers] = useState([]);
   const [selected, setSelected] = useState(null);
 
+  // 🔥 ดึง userId จาก localStorage (สำคัญ)
+  const userId = localStorage.getItem("mindrest_user_id");
+
   const handleAnswer = (choice) => {
     setSelected(choice);
 
@@ -19,7 +22,11 @@ export default function Quiz({ onFinish }) {
       if (step < questions.length - 1) {
         setStep(step + 1);
       } else {
-        onFinish(newAnswers);
+        // 🔥 ส่งเป็น object ไม่ใช่ array
+        onFinish({
+          userId,
+          answers: newAnswers
+        });
       }
     }, 200);
   };
