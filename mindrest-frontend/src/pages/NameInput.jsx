@@ -17,15 +17,11 @@ export default function NameInput({ onSubmit }) {
           onChange={(e) => setName(e.target.value)}
           placeholder="Your name..."
           style={styles.input}
-          onFocus={(e) => e.target.style.border = "1px solid #667eea"}
-          onBlur={(e) => e.target.style.border = "1px solid #ddd"}
+          onFocus={(e) => (e.target.style.border = "1px solid #667eea")}
+          onBlur={(e) => (e.target.style.border = "1px solid #ddd")}
         />
 
-        <button
-          className="btn"
-          onClick={() => onSubmit(name)}
-          disabled={!name}
-        >
+        <button className="btn" onClick={() => onSubmit(name)} disabled={!name}>
           Continue
         </button>
       </Card>
@@ -41,7 +37,7 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     position: "relative",
-    overflow: "hidden"
+    overflow: "hidden",
   },
 
   input: {
@@ -52,8 +48,8 @@ const styles = {
     border: "1px solid #ddd",
     outline: "none",
     fontSize: "14px",
-    boxSizing: "border-box",   
+    boxSizing: "border-box",
     background: "#fff",
-    transition: "all 0.2s ease"
-  }
+    transition: "all 0.2s ease",
+  },
 };
