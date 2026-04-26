@@ -1,4 +1,5 @@
 export const analyzeAnswersAPI = async ({ userId, answers }) => {
+  console.log("API CALL: analyzeAnswersAPI", { userId, answers });
   // 🔥 1. submit job
   const submitRes = await fetch(
     "https://miderest-api-562720230370.asia-southeast1.run.app/api/generate-card",

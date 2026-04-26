@@ -16,11 +16,11 @@ export default function NameInput({ onSubmit }) {
   const [name, setName] = useState("");
 
   const handleSubmit = () => {
-    const userId = getOrCreateUserId();
+    const userId = getOrCreateUserId(); 
 
     onSubmit({
       name,
-      userId,
+      userId
     });
   };
 
@@ -40,7 +40,11 @@ export default function NameInput({ onSubmit }) {
           onBlur={(e) => (e.target.style.border = "1px solid #ddd")}
         />
 
-        <button className="btn" onClick={handleSubmit} disabled={!name}>
+        <button
+          className="btn"
+          onClick={handleSubmit}
+          disabled={!name}
+        >
           Continue
         </button>
       </Card>
@@ -56,7 +60,7 @@ const styles = {
     justifyContent: "center",
     alignItems: "center",
     position: "relative",
-    overflow: "hidden",
+    overflow: "hidden"
   },
 
   input: {
@@ -69,6 +73,6 @@ const styles = {
     fontSize: "14px",
     boxSizing: "border-box",
     background: "#fff",
-    transition: "all 0.2s ease",
-  },
+    transition: "all 0.2s ease"
+  }
 };

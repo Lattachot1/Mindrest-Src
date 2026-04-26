@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "mindrest-hosting",
+    "prod": "stellar-forest-488212-i2"
+  },
+  "targets": {},
+  "etags": {}
+}
