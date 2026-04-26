@@ -4,10 +4,10 @@ import Card from "../components/Card";
 import * as htmlToImage from "html-to-image";
 
 const themes = {
-  stressed: "linear-gradient(135deg, #667eea, #764ba2)",
-  overwhelmed: "linear-gradient(135deg, #667eea, #764ba2)",
-  tired: "linear-gradient(135deg, #434343, #000000)",
-  calm: "linear-gradient(135deg, #a8edea, #fed6e3)"
+  stressed: "linear-gradient(135deg, #0f2027, #2c5364)",
+  overwhelmed: "linear-gradient(135deg, #2c2c2c, #9e9e9e)",
+  tired: "linear-gradient(135deg, #2c3e50, #6c7a89)",
+  calm: "linear-gradient(135deg, #2f5d50, #9ec5ab)"
 };
 
 export default function Result({ data, name }) {
@@ -42,10 +42,10 @@ export default function Result({ data, name }) {
   };
 
   const handleCopy = () => {
-    const url = `${window.location.origin}/?state=${data?.state}&name=${name}`;
-    navigator.clipboard.writeText(url);
-    alert("Link copied!");
-  };
+  const url = window.location.origin;
+  navigator.clipboard.writeText(url);
+  alert("Invite link copied!");
+};
 
   return (
     <div style={{ ...styles.container, background: bg }}>
@@ -136,7 +136,7 @@ export default function Result({ data, name }) {
         </button>
 
         <button className="btn" onClick={handleCopy}>
-          🔗 Share
+          🔗 Invite Friends
         </button>
       </div>
     </div>
