@@ -2,7 +2,7 @@ export const analyzeAnswersAPI = async ({ userId, answers }) => {
   console.log("API CALL: analyzeAnswersAPI", { userId, answers });
   // 🔥 1. submit job
   const submitRes = await fetch(
-    "https://miderest-api-562720230370.asia-southeast1.run.app/api/generate-card",
+    "https://your-cloud-run-api-url/api/generate-card",
     {
       method: "POST",
       headers: {
@@ -35,7 +35,7 @@ export const analyzeAnswersAPI = async ({ userId, answers }) => {
     await new Promise((r) => setTimeout(r, 2000));
 
     const checkRes = await fetch(
-      `https://miderest-api-562720230370.asia-southeast1.run.app/api/check-result?jobId=${jobId}&userId=${userId}`
+      `https://your-cloud-run-api-url/api/check-result?jobId=${jobId}&userId=${userId}`
     );
 
     if (!checkRes.ok) {
